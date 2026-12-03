@@ -26,7 +26,7 @@ Connexion via Cognito Managed Login, page d'accueil avec vérification de la bas
 - **Sorties CDK** : `cdk-outputs.<stage>.json`, écrit par `npm run infra:deploy`, non versionné. Les scripts de base (`db:migrate`, `db:status`, `db:seed`) le lisent pour ton stage, ou pour celui de `STAGE` (`STAGE=prod npm run db:status`).
 - **`.env.local`** : écrit par `npm run infra:deploy` pour un stage de développement (ou `npm run env:write`), non versionné, requis par `npm run dev` (le serveur Vite en sert les valeurs comme `/config.json`).
 - **Production** : `npm run infra:deploy -- prod` construit l'app puis déploie `PlanningManagerEdge-prod` (us-east-1) et `PlanningManager-prod`, servie sur <https://planning-manager.lab.jonathan-sousa.com> (connexion sur `auth.planning-manager.lab.jonathan-sousa.com`), puis migre sa base. Données fictives exclues : le seed refuse `prod`.
-- **Runtimes** : Node 24 (`.nvmrc`), Python 3.14 pour le solveur (`solver/.python-version`), `uv` installé.
+- **Runtimes** : Node 26 (`mise.toml`), Python 3.14 pour le solveur (`solver/.python-version`), `uv` installé.
 
 ## Development
 
