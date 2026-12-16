@@ -5,7 +5,6 @@ Idées et points ouverts, non triés : l'ordre et les priorités restent à fixe
 ## Technique
 
 - **Surveillance et alertes** : alarmes CloudWatch sur les erreurs de l'API, du solveur et de la Lambda des emails, notification par email (SNS) ; budget AWS du projet (filtré sur le tag `Project`) avec alerte au-delà de quelques euros.
-- **Test de restauration des sauvegardes** : restaurer un point de sauvegarde de la base de prod dans un cluster temporaire, vérifier les données, écrire la procédure.
 - **Rôle de base limité pour l'API** : l'API se connecte en `admin` ; un rôle limité au DML (lecture et écriture des données) lui retirerait le DDL.
 - **Intégration continue** : aucune CI ne rejoue `npm run check` et `pytest` sur les PR (une modification de `.github/workflows/` se décide avec Jonathan).
 - **Réinitialisation du MFA** : à vérifier de bout en bout sur un second compte réel.

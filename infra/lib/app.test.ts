@@ -67,7 +67,6 @@ describe('a development stage', () => {
   it('is destroyed freely, without the hosting of production', () => {
     stage.hasResourceProperties('AWS::DSQL::Cluster', { DeletionProtectionEnabled: false });
     stage.resourceCountIs('AWS::CloudFront::Distribution', 0);
-    stage.resourceCountIs('AWS::Backup::BackupPlan', 0);
   });
 
   it('tags its resources with the project and the stage', () => {
@@ -96,7 +95,7 @@ describe('production', () => {
         expect(resource.DeletionPolicy, type).toBe('Retain');
       }
     }
-    stage.resourceCountIs('AWS::Backup::BackupPlan', 1);
+    stage.resourceCountIs('AWS::Backup::BackupPlan', 0);
   });
 
   it('serves the app on the CloudFront Free plan, which takes no custom headers', () => {

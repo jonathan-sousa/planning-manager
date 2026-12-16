@@ -28,7 +28,7 @@ infra/                      app CDK (tsconfig.infra.json)
   lib/bootstrap-manager.ts  premier compte (manager et admin) créé au déploiement (custom resources)
   lib/stage.ts              nom du stage (défaut : utilisateur du poste), stage de production
   lib/tags.ts               tags Project et Stage
-  lib/database.ts           cluster Aurora DSQL + plan AWS Backup quotidien
+  lib/database.ts           cluster Aurora DSQL (sans plan AWS Backup : il échoue sur un cluster au repos)
   lib/api.ts                HTTP API + authorizer JWT Cognito → NodejsFunction (api/index.ts)
   lib/node-function.ts      Lambda Node (api/, email-events/) : ESM, ARM64, journaux
   lib/email-events.ts       jeu de configuration SES du stage → SNS → Lambda des rebonds et plaintes
